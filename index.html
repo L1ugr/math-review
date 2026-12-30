@@ -217,9 +217,9 @@ var QS = [
  hint:"写法示例：y=-x+pi/2（pi 就是 π）",
  explain:R`切点 \(\left(\frac{\pi}{2},0\right)\)，斜率 \(y'=-\sin x\)，在 \(x=\frac{\pi}{2}\) 处为 \(-1\)。切线：\(y-0=-1\cdot\left(x-\frac{\pi}{2}\right)\)，即 \(y=-x+\frac{\pi}{2}\)。`},
 {id:"2-2",type:"fill",score:3,point:"有界×无穷小",
- q:R`\(\displaystyle\lim_{n\to\infty}\frac{\sqrt[4]{n^5}\arctan n!}{n^2+n}=\) ______.`,
+ q:R`\(\displaystyle\lim_{n\to\infty}\frac{n^{5/4}\arctan n!}{n^2+n}=\) ______.`,
  answerTex:R`\(0\)`,accept:["0"],hint:"直接填数字",
- explain:R`\(\sqrt[4]{n^5}=n^{5/4}\)，分母 \(\sim n^2\)，\(\frac{n^{5/4}}{n^2}=n^{-3/4}\to0\)；\(\arctan n!\) 有界（趋于 \(\frac{\pi}{2}\)）。有界 × 无穷小 = 0。`},
+ explain:R`分子是四次根号下 \(n^5\)，即 \(n^{5/4}\)；分母 \(\sim n^2\)，\(\frac{n^{5/4}}{n^2}=n^{-3/4}\to0\)；\(\arctan n!\) 有界（趋于 \(\frac{\pi}{2}\)）。有界 × 无穷小 = 0。`},
 {id:"2-3",type:"fill",score:3,point:"水平渐近线",
  q:R`曲线 \(y=\dfrac{4(x+1)}{x^2}-2\) 的水平渐近线为 ______.`,
  answerTex:R`\(y=-2\)`,accept:["y=-2","-2"],hint:"写法示例：y=-2",
@@ -240,11 +240,11 @@ var QS = [
  explain:R`\(f(x)=(\ln x^2)'=\frac{2x}{x^2}=\frac{2}{x}\)，所以 \(\int f'(x)\,\mathrm{d}x=f(x)+C=\frac{2}{x}+C\)。注意求的是 \(\int f'\) 不是 \(\int f\)，别写成 \(\ln x^2+C\)。`},
 /* ---- 三、计算题 36%（每小题6分） ---- */
 {id:"3-1",type:"calc",score:6,point:"夹逼定理",
- q:R`求极限 \[\small\lim_{n\to\infty}\left(\frac{1}{\sqrt[3]{n^3+\pi}}+\frac{1}{\sqrt[3]{n^3+2\pi}}+\cdots+\frac{1}{\sqrt[3]{n^3+n\pi}}\right).\]`,
+ q:R`求极限 \[\small\lim_{n\to\infty}\left(\frac{1}{(n^3+\pi)^{1/3}}+\frac{1}{(n^3+2\pi)^{1/3}}+\cdots+\frac{1}{(n^3+n\pi)^{1/3}}\right).\]`,
  answerTex:R`\(1\)`,
  explain:R`n 项相加、每项都差不多时用夹逼：最小项 × n ≤ 原式 ≤ 最大项 × n。
-\[\frac{n}{\sqrt[3]{n^3+n\pi}}\le\text{原式}\le\frac{n}{\sqrt[3]{n^3+\pi}}\quad(3\%)\]
-两边同除以 n：\(\displaystyle\lim_{n\to\infty}\frac{n}{\sqrt[3]{n^3+\pi}}=\sqrt[3]{\lim_{n\to\infty}\frac{n^3}{n^3+\pi}}=1\)，同理左边也 \(\to1\)。
+\[\frac{n}{(n^3+n\pi)^{1/3}}\le\text{原式}\le\frac{n}{(n^3+\pi)^{1/3}}\quad(3\%)\]
+两边同除以 n：\(\displaystyle\lim_{n\to\infty}\frac{n}{(n^3+\pi)^{1/3}}=\left(\lim_{n\to\infty}\frac{n^3}{n^3+\pi}\right)^{1/3}=1\)，同理左边也 \(\to1\)。
 由夹逼定理，原式 \(=1\)。(6%)`},
 {id:"3-2",type:"calc",score:6,point:"等价无穷小+洛必达",
  q:R`求极限 \(\displaystyle\lim_{x\to0}\frac{\sin x-x\cos x}{\sin^3x}\).`,
@@ -270,19 +270,19 @@ var QS = [
 代入 \((0,\mathrm{e})\)：\(y'\big|_{(0,\mathrm{e})}=-\mathrm{e}^2\)。(6%)`},
 {id:"3-5",type:"calc",score:6,point:"分部积分",
  q:R`求积分 \(\displaystyle\int\arcsin x\,\mathrm{d}x\).`,
- answerTex:R`\(x\arcsin x+\sqrt{1-x^2}+C\)`,
+ answerTex:R`\(x\arcsin x+(1-x^2)^{1/2}+C\)`,
  explain:R`反三角函数单独出现时用分部积分，设 \(u=\arcsin x,\ \mathrm{d}v=\mathrm{d}x\)：
-\[\text{原式}=x\arcsin x-\int x\,\mathrm{d}(\arcsin x)=x\arcsin x-\int\frac{x}{\sqrt{1-x^2}}\,\mathrm{d}x\quad(3\%)\]
-后面凑微分 \(\int\frac{x}{\sqrt{1-x^2}}\mathrm{d}x=-\sqrt{1-x^2}\)，所以
-\[\text{原式}=x\arcsin x+\sqrt{1-x^2}+C\quad(6\%)\]
+\[\text{原式}=x\arcsin x-\int x\,\mathrm{d}(\arcsin x)=x\arcsin x-\int\frac{x}{(1-x^2)^{1/2}}\,\mathrm{d}x\quad(3\%)\]
+后面凑微分 \(\int\frac{x}{(1-x^2)^{1/2}}\mathrm{d}x=-(1-x^2)^{1/2}\)，所以
+\[\text{原式}=x\arcsin x+(1-x^2)^{1/2}+C\quad(6\%)\]
 别忘了 +C，忘了扣分。`},
 {id:"3-6",type:"calc",score:6,point:"换元积分",
- q:R`求积分 \(\displaystyle\int\frac{x\,\mathrm{d}x}{\sqrt{x-3}}\).`,
- answerTex:R`\(\dfrac23(x-3)^{3/2}+6\sqrt{x-3}+C\)`,
- explain:R`根号里是 \(x-3\)，令 \(\sqrt{x-3}=t\)，则 \(x=t^2+3,\ \mathrm{d}x=2t\,\mathrm{d}t\)：(2%)
+ q:R`求积分 \(\displaystyle\int\frac{x\,\mathrm{d}x}{(x-3)^{1/2}}\).`,
+ answerTex:R`\(\dfrac23(x-3)^{3/2}+6(x-3)^{1/2}+C\)`,
+ explain:R`根号里是 \(x-3\)，令 \((x-3)^{1/2}=t\)，则 \(x=t^2+3,\ \mathrm{d}x=2t\,\mathrm{d}t\)：(2%)
 \[\text{原式}=2\int(t^2+3)\,\mathrm{d}t=\frac{2t^3}{3}+6t+C\quad(5\%)\]
-回代 \(t=\sqrt{x-3}\)：
-\[=\frac23(x-3)^{3/2}+6\sqrt{x-3}+C\quad(6\%)\]`},
+回代 \(t=(x-3)^{1/2}\)：
+\[=\frac23(x-3)^{3/2}+6(x-3)^{1/2}+C\quad(6\%)\]`},
 /* ---- 四、讨论与证明 28% ---- */
 {id:"4-1",type:"proof",score:10,point:"单调/极值/凹凸/拐点",
  q:R`（10%）设函数 \(y=\dfrac{2x-1}{(x-1)^2}-1\)，求：<br>1）函数的单调区间和极值；2）函数图形的凹凸区间和拐点.`,
@@ -305,7 +305,7 @@ var QS = [
  explain:R`设底半径为 r、高为 h。由 \(\pi r^2h=V\) 得 \(h=\dfrac{V}{\pi r^2}\)。
 材料费 = 底面 \(a\cdot\pi r^2\) + 侧面 \(b\cdot2\pi rh\)，代入 h 消掉：
 \[y=a\pi r^2+\frac{2Vb}{r},\quad r\in(0,+\infty)\quad(3\%)\]
-\(y'(r)=2\pi ar-\dfrac{2Vb}{r^2}\)，令 \(y'=0\) 得唯一驻点 \(r=\sqrt[3]{\dfrac{Vb}{\pi a}}\)。(5%)
+\(y'(r)=2\pi ar-\dfrac{2Vb}{r^2}\)，令 \(y'=0\) 得唯一驻点 \(r=\left(\dfrac{Vb}{\pi a}\right)^{1/3}\)。(5%)
 实际问题最小值一定存在且在内部取得，所以唯一驻点就是最小值点。此时 \(h=\dfrac{a}{b}r\)，底面直径 \(2r\) 与高 h 之比为 \(2b:a\)，造价最省。(6%)`},
 {id:"4-3",type:"proof",score:6,point:"零点定理+单调性",
  q:R`（6%）证明方程 \(x^3-3x+1=0\) 在区间 \((0,1)\) 内有且仅有一个实根.`,
